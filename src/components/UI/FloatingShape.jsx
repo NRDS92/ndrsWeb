@@ -3,7 +3,7 @@ import {motion} from "framer-motion"
 export default function FloatingShape({color, size, top, left, delay}) {
   return (
     <motion.div 
-    className={`absolute rounded-full  ${color} ${size} opacity-20 blur-xl `}
+    className={`absolute rounded-full  ${color} ${size} opacity-20 blur-xl overflow-hidden `}
     style={{top, left}}
     animate={{
             y: ["0", "100%", "0"],
@@ -17,6 +17,6 @@ export default function FloatingShape({color, size, top, left, delay}) {
             delay: delay
             }}
             aria-hidden="true"
-    >Hola</motion.div>
+    ></motion.div>
   )
 }

@@ -4,29 +4,30 @@ import { useContext, useEffect, useRef } from "react";
 import { ModalContext } from "../../context/ModalContext";
 import {createPortal} from "react-dom"
 
-export default function Modal({children, title }) {
-    const { openModal, closeModal, showModal} = useContext(ModalContext);
+export default function Modal({children, title, open, onClose}) {
+
     const dialog = useRef()
     
     useEffect(()=>{
         const modal = dialog.current;
-        if(showModal){
+        if(open){
             modal.showModal()
         }
 
         return ()=>modal.close()
 
 
-    },[showModal])
+    },[open])
+
 
     return createPortal(
         <motion.dialog 
         ref={dialog} 
-        onClose={closeModal}>
+        onClose={onClose}>
             {/* Overlay */}
             <motion.div
-                className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 "
-                onClick={closeModal}
+                className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40  "
+                onClick={onClose}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 
@@ -36,7 +37,7 @@ export default function Modal({children, title }) {
             {/* Modal */}
             <motion.div
                 className="fixed top-1/2 left-1/2 z-50 w-[90%] h-[90%] -translate-x-1/2 -translate-y-1/2 
-                        bg-white rounded-2xl p-6 shadow-xl"
+                        bg-white rounded-2xl p-6 shadow-xl overflow-hidden"
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.8, opacity: 0 }}
@@ -44,7 +45,7 @@ export default function Modal({children, title }) {
             >
                     <div className="flex  justify-end ">
                         <button
-                            onClick={()=>closeModal()}
+                            onClick={onClose}
                             className="flex justify-center items-center   w-7 h-7 bg-green-500 text-white  rounded-full hover:bg-green-600" 
                             >X</button>
                     </div>

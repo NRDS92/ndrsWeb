@@ -7,10 +7,10 @@ import Library from './Library'
 
 export default function ComponentsLibrary() {
     const [modalContent, setModalContent] = useState("")
-    const {openModal, closeModal, showModal} = useContext(ModalContext)
+    const {openComponentsModal, closeModal, showModal} = useContext(ModalContext)
 
     function handleOpenModal(name){
-        openModal()
+        openComponentsModal()
         setModalContent(name)
 
     }
@@ -26,9 +26,11 @@ export default function ComponentsLibrary() {
 
         </ul>
         
-         <Modal title="components">
-         <Library content={modalContent} setContent={setModalContent}  />
-
+        <Modal title="components" 
+        open= {showModal === "components"}
+        onClose={closeModal}
+        >
+          <Library content={modalContent} setContent={setModalContent}  />
         </Modal>
     </div>
   )

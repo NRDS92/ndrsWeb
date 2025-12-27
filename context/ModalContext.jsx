@@ -4,22 +4,23 @@ import { createContext, useState } from "react";
 export const ModalContext = createContext({})
 
 export function ModalProvider({children}){
-    const [showModal, setShowModal] = useState(false)
-
-    const openModal = ()=>{
-        setShowModal(true)
+    const [showModal, setShowModal] = useState("")
+    const openComponentsModal = ()=>{
+        setShowModal("components")
+    }
+    const openProyectsModal = ()=>{
+        setShowModal("proyects")
     }
     const closeModal = ()=>{
-        setShowModal(false)
+        setShowModal("")
+        console.log("cerrar")
     }
-
-
-
+    console.log(showModal)
     const value ={
-        openModal,
+        openComponentsModal,
+        openProyectsModal,
         closeModal,
-        showModal
-        
+        showModal,
     }
 
     return (
