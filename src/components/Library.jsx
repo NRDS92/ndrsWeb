@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import GridItem from './GridItem'
 import Buttons from './Buttons'
+import ImgGalery from './ImgGalery'
 import Inputs from './Inputs'
 import TextAnimations from './TextAnimations'
 import Loaders from './Loaders'
@@ -12,7 +13,6 @@ export default function Library({content, setContent}) {
     function handleComponentList(e){
         setContent(e.currentTarget.name)
     }
-    console.log(content)
     let componentsToShow 
 
     switch (content) {
@@ -28,13 +28,16 @@ export default function Library({content, setContent}) {
         case "loaders":
             componentsToShow = <Loaders></Loaders>
             break;
-    
+        case "image-galery":
+            componentsToShow = <ImgGalery></ImgGalery>
+            break;
         default:
             break;
     }
   return (
-    <div className=' grid grid-cols-10 grid-rows-10 mt-1  gap-1'>
-        <div className='col-span-10 row-span-1 '>
+    <div className=' flex flex-col mt-1  gap-1'>
+        <div className=' '>
+        <p className='text-3xl text-red-700'>I am working on something really nice, please be patient.</p>
             <ul className='flex justify-between '>
                 <li className='w-full bg-primary-dark text-white font-bold '  >
                     <button className='w-full h-full' onClick={(e)=>handleComponentList(e)} name='buttons'>
@@ -56,10 +59,11 @@ export default function Library({content, setContent}) {
                     Loaders
                     </button>
                 </li>
-                
-
-                
-                
+                <li  className='w-full p-2 bg-primary-dark  text-center text-white font-bold' >
+                    <button className='w-full h-full' onClick={(e)=>handleComponentList(e)} name='image-galery'>
+                    Image Galery
+                    </button>
+                </li>
             </ul>
             
         </div>

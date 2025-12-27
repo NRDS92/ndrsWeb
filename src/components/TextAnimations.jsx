@@ -1,7 +1,9 @@
-import React from 'react'
+
 
 export default function TextAnimations() {
   return (
-    <div>TextAnimations</div>
+    <div className='w-full flex justify-center items-center '>
+
+    </div>
   )
 }

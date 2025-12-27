@@ -12,3 +12,11 @@
   --font-patrick: "Patrick Hand", cursive;
   --font-shadow: "Shadows Into Light", cursive;
 }
+
+.clip-box{
+  background-color: white;
+  width: 200px;
+  height: 200px;
+  clip-path: path('M 0,60 A 10,10 0,0,1 10,50 L 90,50 A 10,10 0,0,0 100,40 L 100,10 A 10,10 0,0,1 110,0 L 190,0 A 10,10 0,0,1 200,10 L 200,190 A 10,10 0,0,1 190,200 L 10,200 A 10,10 0,0,1 0,190 Z');
+}
+
